@@ -1,0 +1,13 @@
+opencv-python==4.10.0.84
+onnxruntime-gpu==1.19.2
+numpy==1.26.4
+filterpy==1.4.5
+PyQt6==6.7.1
+pyqtgraph==0.13.7
+psutil==6.0.0
+pynvml==11.5.3
+grpcio==1.66.1
+grpcio-tools==1.66.1
+PyYAML==6.0.2
+protobuf==5.28.2
+pytest==8.3.3

@@ -1,0 +1,30 @@
+yolo:
+  weights_path: "data/models/yolo11n.onnx"
+  input_size: [640, 640]
+  conf_threshold: 0.6   # antes 0.45
+  iou_threshold: 0.5
+  target_class_id: 0
+
+yunet:
+  weights_path: "data/models/face_detection_yunet.onnx"
+  input_size: [320, 320]
+  conf_threshold: 0.4   # antes 0.5 — el filtro geométrico ya descarta falsos positivos
+  nms_threshold: 0.3
+  top_k: 20
+
+pnp:
+  camera_matrix_path: "data/calibration/camera_matrix.npy"
+  model_points_3d:
+    right_eye_corner: [-30.0, -32.0, 26.0]
+    left_eye_corner: [30.0, -32.0, 26.0]
+    nose_tip: [0.0, 0.0, 0.0]
+    right_mouth_corner: [-25.0, 30.0, 20.0]
+    left_mouth_corner: [25.0, 30.0, 20.0]
+
+thresholds:
+  ear_blink: 0.21
+  ear_drowsy_frames: 15
+  yaw_attention_deg: 25.0
+  pitch_attention_deg: 20.0
+  gaze_cone_deg: 15.0
+  attention_index_alert: 0.4

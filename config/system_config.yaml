@@ -1,0 +1,32 @@
+hardware:
+  camera_index: 0
+  target_fps: 30
+  frame_width: 1280
+  frame_height: 720
+  use_gpu: true
+  gpu_device_id: 0
+
+grpc:
+  fog_server_host: "127.0.0.1"
+  fog_server_port: 50051
+  timeout_ms: 500
+  max_retries: 2
+
+edge_balancer:
+  base_stride_k: 3
+  min_stride_k: 1
+  max_stride_k: 8
+  complexity_threshold_offload: 0.75
+  complexity_threshold_local: 0.35
+  queue_max_size: 64
+  backpressure_watermark: 0.85
+  worker_pool_size: 4
+
+telemetry:
+  sampling_interval_ms: 100
+  export_format: "json"
+
+logging:
+  level: "INFO"
+  audit_log_path: "logs/audit.log"
+  alert_log_path: "logs/alerts.log"
