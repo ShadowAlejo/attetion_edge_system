@@ -4,6 +4,7 @@ import numpy as np
 from PyQt6.QtWidgets import QLabel
 from PyQt6.QtGui import QImage, QPixmap
 from PyQt6.QtCore import Qt
+import math
 
 
 class VideoWidget(QLabel):
@@ -36,7 +37,11 @@ class VideoWidget(QLabel):
         for face in faces:
             for point in [face.right_eye, face.left_eye, face.nose_tip,
                         face.right_mouth, face.left_mouth]:
-                cv2.circle(annotated, (int(point[0]), int(point[1])), 2, (255, 200, 0), -1)
+                if math.isfinite(point[0]) and math.isfinite(point[1]):
+                    try:
+                        cv2.circle(annotated, (int(point[0]), int(point[1])), 2, (255, 200, 0), -1)
+                    except (ValueError, OverflowError):
+                        pass
 
         for event in attention_events:
             color = (0, 0, 255) if event.level.value == "critical" else (

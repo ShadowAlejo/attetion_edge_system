@@ -30,3 +30,7 @@ logging:
   level: "INFO"
   audit_log_path: "logs/audit.log"
   alert_log_path: "logs/alerts.log"
+
+dashboard:
+  host: "192.168.100.61"
+  port: 8765

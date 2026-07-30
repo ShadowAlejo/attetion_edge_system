@@ -11,3 +11,4 @@ grpcio-tools==1.66.1
 PyYAML==6.0.2
 protobuf==5.28.2
 pytest==8.3.3
+websockets>=13.0

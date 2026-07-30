@@ -54,7 +54,20 @@ El modelo de atención (`attention_index.py`) es un compuesto ponderado de tres 
 3. **Filtro Anti-Sombras (`shadow_filter.py`):**
    - Evalúa varianza de textura, densidad de bordes (Canny) y brillo del fondo para descartar falsas detecciones de YOLO que a menudo confunden sombras en la pared con personas.
 
+## 📈 Dashboard de Análisis en Tiempo Real (HTML)
+
+Se ha incorporado un panel de control interactivo en formato web (`dashboard/index.html`) que permite monitorear el estado interno y el rendimiento de la pipeline de IA en tiempo real. 
+
+**Características del Dashboard:**
+- **Estética Premium:** Desarrollado con HTML, CSS vainilla (Glassmorphism, Dark Mode) y JavaScript nativo. Usa la tipografía `Outfit` para una lectura cómoda.
+- **Gráficos Fluidos:** Utiliza `Chart.js` para renderizar el historial de FPS, la latencia detallada en milisegundos de cada módulo (YOLO, YuNet, Kalman, PnP), y el historial de fatiga (EAR).
+- **Conexión Automática (WebSockets):** El backend en Python levanta un servidor asíncrono con la librería `websockets` en un hilo (QThread) independiente que no bloquea la interfaz de PyQt6. El programa genera un archivo dinámico `config.js` para comunicar la IP/Puerto (leídos desde `system_config.yaml`) al HTML sin lidiar con los bloqueos del sistema de archivos de Windows.
+- **Acceso Remoto:** Si se configura el `host` con la IP de la red local (ej. `192.168.100.61`) en `system_config.yaml`, el dashboard puede visualizarse en cualquier dispositivo móvil o tablet de la misma red Wi-Fi, mostrando los datos de atención que captura la PC.
+
+El navegador web se abrirá automáticamente apuntando a este panel en cuanto inicies `main.py`.
+
 ## 🚀 Cómo Ejecutar el Sistema
+
 
 1. **Requisitos Previos:**
    - Python 3.10 o superior.

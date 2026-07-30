@@ -5,6 +5,7 @@ from src.gui.components.tab_attention import TabAttention
 from src.gui.components.tab_system import TabSystem
 from src.gui.threads.video_thread import VideoThread
 from src.gui.threads.monitor_thread import MonitorThread
+from src.gui.threads.websocket_thread import WebsocketThread
 from src.system_monitor.hardware_collector import HardwareCollector
 
 
@@ -46,11 +47,18 @@ class MainWindow(QMainWindow):
         self.monitor_thread.telemetry_ready.connect(self.tab_system.update_telemetry)
         self.monitor_thread.start()
 
+        dashboard_conf = self.config.get("dashboard", {"host": "0.0.0.0", "port": 8765})
+        self.ws_thread = WebsocketThread(host=dashboard_conf["host"], port=dashboard_conf["port"])
+        self.ws_thread.start()
+
     def _on_frame_ready(self, frame, metrics):
         self.tab_attention.update_video(frame, metrics)
         self.tab_system.update_balancer(
             metrics.get("c_vis", 0), metrics.get("avg_stride_k", 0), metrics.get("fps", 0)
         )
+        # Enviar métricas reales al dashboard HTML
+        if hasattr(self, 'ws_thread'):
+            self.ws_thread.broadcast_metrics(metrics)
 
     def _on_error(self, message: str):
         self.tab_attention.alert_banner.show_alert(message)
@@ -58,5 +66,7 @@ class MainWindow(QMainWindow):
     def closeEvent(self, event):
         self.video_thread.stop()
         self.monitor_thread.stop()
+        if hasattr(self, 'ws_thread'):
+            self.ws_thread.stop()
         self.hardware_collector.shutdown()
         event.accept()

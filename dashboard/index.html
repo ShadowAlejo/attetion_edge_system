@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attention Edge - Rendimiento y Precisión</title>
+    <!-- Modern Font: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header glass-panel">
+            <div class="logo-area">
+                <div class="pulse-ring"></div>
+                <h1>Attention Edge <span>Analytics</span></h1>
+            </div>
+            <div class="status-indicator">
+                <span id="connection-status" class="status-badge disconnected">
+                    <span class="dot"></span> Esperando Conexión (Modo Demo)
+                </span>
+            </div>
+        </header>
+
+        <!-- Main Grid -->
+        <main class="dashboard-grid">
+            
+            <!-- FPS & General Health -->
+            <section class="card glass-panel col-span-1">
+                <div class="card-header">
+                    <h2>Tasa de Fotogramas (FPS)</h2>
+                </div>
+                <div class="card-content fps-content">
+                    <div class="big-metric">
+                        <span id="current-fps">00.0</span>
+                        <span class="unit">FPS</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="fpsChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Latency Breakdown -->
+            <section class="card glass-panel col-span-2">
+                <div class="card-header">
+                    <h2>Latencia por Módulo (ms)</h2>
+                </div>
+                <div class="card-content">
+                    <div class="chart-container">
+                        <canvas id="latencyChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Detections (People & Faces) -->
+            <section class="card glass-panel col-span-1">
+                <div class="card-header">
+                    <h2>Detección (Precisión)</h2>
+                </div>
+                <div class="card-content metrics-grid">
+                    <div class="metric-box">
+                        <span class="metric-label">Personas (YOLO11n)</span>
+                        <span id="person-conf" class="metric-value text-blue">0.00%</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label">Rostros (YuNet)</span>
+                        <span id="face-conf" class="metric-value text-emerald">0.00%</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tracking Performance -->
+            <section class="card glass-panel col-span-1">
+                <div class="card-header">
+                    <h2>Rendimiento Rastreo</h2>
+                </div>
+                <div class="card-content tracking-stats">
+                    <div class="stat-row">
+                        <span>IDs Activos:</span>
+                        <span id="active-ids" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>ID Switches:</span>
+                        <span id="id-switches" class="stat-value text-red">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Eficiencia Kalman:</span>
+                        <span id="kalman-eff" class="stat-value text-blue">0.0%</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pose & Gaze Estimation -->
+            <section class="card glass-panel col-span-1">
+                <div class="card-header">
+                    <h2>Estimación de Pose & Mirada</h2>
+                </div>
+                <div class="card-content">
+                    <div class="chart-container">
+                        <canvas id="gazeChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Fatigue & EAR -->
+            <section class="card glass-panel col-span-2">
+                <div class="card-header">
+                    <h2>Monitoreo de Fatiga (EAR)</h2>
+                </div>
+                <div class="card-content">
+                    <div class="chart-container">
+                        <canvas id="earChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Global Metrics -->
+            <section class="card glass-panel col-span-1">
+                <div class="card-header">
+                    <h2>Métricas Globales</h2>
+                </div>
+                <div class="card-content">
+                    <div class="chart-container radar-container">
+                        <canvas id="globalMetricsChart"></canvas>
+                    </div>
+                </div>
+            </section>
+            
+        </main>
+    </div>
+    
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
